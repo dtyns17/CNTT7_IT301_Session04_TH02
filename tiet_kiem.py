@@ -37,8 +37,6 @@ def balance_after(principal, rate_bp, months):
     """Số dư sau months tháng, lãi nhập gốc mỗi tháng. Đệ quy, không vòng lặp."""
     if months == 0:
         return principal
-
-    # Tính số dư của tháng trước rồi cộng lãi của tháng cuối.
     previous_balance = balance_after(principal, rate_bp, months - 1)
     monthly_interest = previous_balance * rate_bp // 120000
     return previous_balance + monthly_interest
@@ -51,12 +49,10 @@ def months_to_reach(principal, rate_bp, target, months=0):
     if principal >= target:
         return months
 
-    # Không tiến về mục tiêu thì dừng trước khi gọi đệ quy.
     monthly_interest = principal * rate_bp // 120000
     if monthly_interest == 0:
         raise ValueError("Số dư không tăng, không bao giờ đạt mục tiêu")
 
-    # Ở tháng thứ 600 mà vẫn chưa đạt thì cần hơn 600 tháng.
     if months >= MAX_MONTHS:
         raise ValueError("Cần hơn 600 tháng để đạt mục tiêu")
 
@@ -65,10 +61,7 @@ def months_to_reach(principal, rate_bp, target, months=0):
 
 def yearly_table(principal, rate_bp, years):
     """List số dư cuối mỗi năm trong years năm (năm 1 trước). Đệ quy, không vòng lặp."""
-    if years == 0:
-        return []
-
-    # Chỉ lưu các mốc cuối năm, không tính lại từ tiền gửi ban đầu.
+    if years == ban đầu.
     previous_years = yearly_table(principal, rate_bp, years - 1)
     balance_at_start = previous_years[-1] if previous_years else principal
     end_of_year = balance_after(balance_at_start, rate_bp, 12)
