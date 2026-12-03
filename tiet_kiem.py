@@ -61,7 +61,8 @@ def months_to_reach(principal, rate_bp, target, months=0):
 
 def yearly_table(principal, rate_bp, years):
     """List số dư cuối mỗi năm trong years năm (năm 1 trước). Đệ quy, không vòng lặp."""
-    if years == ban đầu.
+    if years == 0:
+        return []
     previous_years = yearly_table(principal, rate_bp, years - 1)
     balance_at_start = previous_years[-1] if previous_years else principal
     end_of_year = balance_after(balance_at_start, rate_bp, 12)
